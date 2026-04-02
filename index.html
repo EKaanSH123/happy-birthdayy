@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urvi 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+<style>
+body { margin:0; font-family:Poppins, sans-serif; background:linear-gradient(135deg,#ffe4ec,#ffd6e0); overflow-x:hidden; }
+.screen { display:none; padding:30px; text-align:center; }
+.active { display:block; }
+
+.login-box { background:white; padding:30px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1); display:inline-block; }
+input, button { padding:10px; margin:10px; border-radius:10px; border:none; }
+button { background:#ff6b81; color:white; cursor:pointer; }
+
+.q { font-size:18px; margin:20px 0; }
+.opt { display:block; margin:8px auto; background:#ff6b81; color:white; width:230px; }
+
+h1 { font-family:'Playfair Display', serif; font-size:46px; color:#ff2e63; }
+
+/* TEXT BLOCK */
+.text-block {
+  max-width:700px;
+  margin:40px auto;
+  text-align:left;
+  line-height:1.8;
+}
+
+/* FILM */
+.film-row { overflow:hidden; margin:30px 0; }
+.film-track { display:flex; gap:15px; animation:scrollX 40s linear infinite; }
+@keyframes scrollX { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+.frame { min-width:110px; background:#000; padding:8px 4px; position:relative; }
+.frame::before, .frame::after { content:""; position:absolute; left:0; right:0; height:6px; background:repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 12px); }
+.frame::before { top:0; }
+.frame::after { bottom:0; }
+.photo img { width:100%; height:90px; object-fit:cover; }
+
+.timer { font-size:20px; margin-top:10px; color:#ff2e63; }
+
+/* CONFETTI */
+.confetti { position:fixed; width:10px; height:10px; top:-20px; animation:fall linear infinite; }
+@keyframes fall { 0% { transform:translateY(0) rotate(0deg); } 100% { transform:translateY(110vh) rotate(720deg); } }
+
+/* BALLOONS */
+.balloon { position:fixed; bottom:-120px; width:35px; height:45px; border-radius:50%; animation:floatUp linear infinite; }
+.balloon::after { content:""; position:absolute; width:2px; height:40px; background:#555; left:50%; top:45px; }
+@keyframes floatUp { 0% { transform:translateY(0) translateX(0); } 50% { transform:translateY(-60vh) translateX(20px); } 100% { transform:translateY(-120vh) translateX(-20px); } }
+</style>
+</head>
+<body>
+
+<div id="login" class="screen active">
+  <div class="login-box">
+    <h2>Only for Urvi 👀</h2>
+    <input id="pass" maxlength="4" placeholder="Enter password">
+    <br>
+    <button onclick="checkPass()">Enter</button>
+    <p id="msg"></p>
+    <p onclick="startQ()" style="cursor:pointer; color:#ff6b81;">Don't know password?</p>
+  </div>
+
+  </div>
+
+<div id="questions" class="screen">
+  <div id="qbox"></div>
+  <p id="progress"></p>
+</div>
+
+<div id="main" class="screen">
+  <h1>happpyy birthdayyy babyyyy 🎉</h1>
+  <p><b>i loveee youuu smm 💖</b></p>
+  <div class="timer" id="timer"></div>
+
+  <button onclick="playMusic()">▶ play our song</button>
+  <audio id="song" src="music.mp3"></audio>
+
+  <!-- TEXT ABOVE -->
+  <div class="text-block">
+    <p contenteditable="true">
+   Happyy birthdayy to the bestt girl i have ever seen you probably don’t even realize how special you are, like genuinely… the way you exist, the way you walk into any moment and somehow make everything feel lighter, softer and just better without even trying… there’s something so natural about you, something so effortless, and that’s what makes it even more beautiful… you don’t force anything, you don’t try too hard, and still everything about you stands out… the way you talk, the way you react, the way your expressions change over the smallest things, it all feels so real and so rare at the same time… even the simplest conversations with you never feel ordinary, they turn into something that stays, something that matters… your smile has this quiet kind of magic, not loud, not dramatic, just enough to change the whole mood around it… and the way you carry yourself, the way you handle things, the way you care without making it obvious, it says so much about you… you have this calmness in you, but at the same time there’s this energy that makes everything feel alive… and somehow, without even realizing it, you become the best part of moments without even trying to be… you’re not just someone people meet and forget, you’re someone they remember, someone who leaves a mark without even knowing it… and that’s what makes you so different, so real, and so special in a way that’s really hard to put into words💖
+    </p>
+  </div>
+
+  <!-- REEL -->
+  <div class="film-row">
+    <div class="film-track">
+      <div class="frame"><div class="photo"><img src="photo1.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo2.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo3.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo4.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo5.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo6.jpg"></div></div>
+
+      <!-- DUPLICATE -->
+      <div class="frame"><div class="photo"><img src="photo1.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo2.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo3.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo4.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo5.jpg"></div></div>
+      <div class="frame"><div class="photo"><img src="photo6.jpg"></div></div>
+    </div>
+  </div>
+
+  <!-- TEXT BELOW -->
+  <div class="text-block">
+    <p contenteditable="true">
+   you probably don’t even realize how special you are, like genuinely… the way you exist, the way you walk into any moment and somehow make everything feel lighter, softer and just better without even trying… there’s something so natural about you, something so effortless, and that’s what makes it even more beautiful… you don’t force anything, you don’t try too hard, and still everything about you stands out… the way you talk, the way you react, the way your expressions change over the smallest things, it all feels so real and so rare at the same time… even the simplest conversations with you never feel ordinary, they turn into something that stays, something that matters… your smile has this quiet kind of magic, not loud, not dramatic, just enough to change the whole mood around it… and the way you carry yourself, the way you handle things, the way you care without making it obvious, it says so much about you… you have this calmness in you, but at the same time there’s this energy that makes everything feel alive… and somehow, without even realizing it, you become the best part of moments without even trying to be… you’re not just someone people meet and forget, you’re someone they remember, someone who leaves a mark without even knowing it… and that’s what makes you so different, so real, and so special in a way that’s really hard to put into words ❤️  </p>
+    <!-- FINAL LOVE MESSAGE -->
+  <div style="text-align:center; margin:60px 0; font-family:'Playfair Display', serif; font-size:36px; color:#ff2e63; line-height:1.6;">
+    i lovee youu urvii ❤️<br>
+    happy birthdayy my love
+  </div>
+</div>
+
+<script>
+let qIndex=0, code="";
+let digits=["0","9","0","4"];
+let answers=["6th January 2026","DLF Mall","Contii","Tum Ho Toh"];
+let questions=[
+{q:"What was the day I properly proposed to you?",opts:["4th January 2026","5th January 2026","6th January 2026","7th January 2026"]},
+{q:"Where did we go on our first date?",opts:["Pacific Mall","Select City Walk","DLF Mall","Mall of India"]},
+{q:"Where did we take our first photo together?",opts:["Scribble Day","Carnival","Farewell","Contii"]},
+{q:"What song did I play when I proposed?",opts:["Kesariya","Perfect","Tum Ho Toh","Until I Found You"]}
+];
+
+function startQ(){ document.getElementById('login').classList.remove('active'); document.getElementById('questions').classList.add('active'); showQ(); }
+function showQ(){ let q=questions[qIndex]; let html=`<div class='q'>${q.q}</div>`; q.opts.forEach(o=>{ html+=`<button class='opt' onclick="checkAns('${o}')">${o}</button>`; }); document.getElementById('qbox').innerHTML=html; }
+function checkAns(a){ if(a===answers[qIndex]){ code+=digits[qIndex]; document.getElementById('progress').innerText="code so far: "+code; qIndex++; if(qIndex===questions.length){ document.getElementById('qbox').innerHTML=`<h3>hmmmm… so you do remember hehe 😏</h3><p>your password is ${code}</p><button onclick='backLogin()'>go back</button>`;} else showQ(); } else alert('nahh try again 😒'); }
+function backLogin(){ document.getElementById('questions').classList.remove('active'); document.getElementById('login').classList.add('active'); }
+function checkPass(){ if(document.getElementById('pass').value==='0904'){ document.getElementById('login').classList.remove('active'); document.getElementById('main').classList.add('active'); startTimer(); effects(); } else document.getElementById('msg').innerText='hmm try again 😏'; }
+
+function playMusic(){ document.getElementById('song').play(); }
+
+function startTimer(){
+  let start=new Date("2025-12-31T20:30:00");
+  setInterval(()=>{
+    let now=new Date();
+    let diff=now-start;
+    let d=Math.floor(diff/(1000*60*60*24));
+    let h=Math.floor((diff/(1000*60*60))%24);
+    let m=Math.floor((diff/(1000*60))%60);
+    let s=Math.floor((diff/1000)%60);
+    document.getElementById('timer').innerText=`together for: ${d}d ${h}h ${m}m ${s}s 💖`;
+  },1000);
+}
+
+function effects(){
+  let colors=['#ff4d6d','#ff85a2','#ffd6e0','#ff6b81','#ffc2d1'];
+  for(let i=0;i<80;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*4+3)+'s';
+    document.body.appendChild(c);
+  }
+  for(let i=0;i<15;i++){
+    let b=document.createElement('div');
+    b.className='balloon';
+    b.style.left=Math.random()*100+'vw';
+    b.style.background=colors[Math.floor(Math.random()*colors.length)];
+    b.style.animationDuration=(Math.random()*6+6)+'s';
+    document.body.appendChild(b);
+  }
+}
+</script>
+
+</body>
+</html>
