@@ -14,6 +14,8 @@ body { margin:0; font-family:Poppins, sans-serif; background:linear-gradient(135
 input, button { padding:10px; margin:10px; border-radius:10px; border:none; }
 button { background:#ff6b81; color:white; cursor:pointer; }
 
+#secretBtn { background:#ff6b81; color:white; padding:12px 25px; font-size:18px; border-radius:15px; margin-top:20px; cursor:pointer; }
+
 .q { font-size:18px; margin:20px 0; }
 .opt { display:block; margin:8px auto; background:#ff6b81; color:white; width:230px; }
 
@@ -29,7 +31,7 @@ h1 { font-family:'Playfair Display', serif; font-size:46px; color:#ff2e63; }
 
 /* FILM */
 .film-row { overflow:hidden; margin:30px 0; }
-.film-track { display:flex; gap:15px; animation:scrollX 40s linear infinite; }
+.film-track { display:flex; gap:15px; animation:scrollX 25s linear infinite; }
 @keyframes scrollX { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
 .frame { min-width:110px; background:#000; padding:8px 4px; position:relative; }
 .frame::before, .frame::after { content:""; position:absolute; left:0; right:0; height:6px; background:repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 12px); }
@@ -47,6 +49,9 @@ h1 { font-family:'Playfair Display', serif; font-size:46px; color:#ff2e63; }
 .balloon { position:fixed; bottom:-120px; width:35px; height:45px; border-radius:50%; animation:floatUp linear infinite; }
 .balloon::after { content:""; position:absolute; width:2px; height:40px; background:#555; left:50%; top:45px; }
 @keyframes floatUp { 0% { transform:translateY(0) translateX(0); } 50% { transform:translateY(-60vh) translateX(20px); } 100% { transform:translateY(-120vh) translateX(-20px); } }
+
+/* VIDEO */
+#secretVideo { width:100%; max-width:700px; border-radius:15px; border:6px solid #fff; }
 </style>
 </head>
 <body>
@@ -60,8 +65,7 @@ h1 { font-family:'Playfair Display', serif; font-size:46px; color:#ff2e63; }
     <p id="msg"></p>
     <p onclick="startQ()" style="cursor:pointer; color:#ff6b81;">Don't know password?</p>
   </div>
-
-  </div>
+</div>
 
 <div id="questions" class="screen">
   <div id="qbox"></div>
@@ -79,7 +83,7 @@ h1 { font-family:'Playfair Display', serif; font-size:46px; color:#ff2e63; }
   <!-- TEXT ABOVE -->
   <div class="text-block">
     <p contenteditable="true">
-   Happyy birthdayy to the bestt girl i have ever seen you probably don’t even realize how special you are, like genuinely… the way you exist, the way you walk into any moment and somehow make everything feel lighter, softer and just better without even trying… there’s something so natural about you, something so effortless, and that’s what makes it even more beautiful… you don’t force anything, you don’t try too hard, and still everything about you stands out… the way you talk, the way you react, the way your expressions change over the smallest things, it all feels so real and so rare at the same time… even the simplest conversations with you never feel ordinary, they turn into something that stays, something that matters… your smile has this quiet kind of magic, not loud, not dramatic, just enough to change the whole mood around it… and the way you carry yourself, the way you handle things, the way you care without making it obvious, it says so much about you… you have this calmness in you, but at the same time there’s this energy that makes everything feel alive… and somehow, without even realizing it, you become the best part of moments without even trying to be… you’re not just someone people meet and forget, you’re someone they remember, someone who leaves a mark without even knowing it… and that’s what makes you so different, so real, and so special in a way that’s really hard to put into words💖
+    Happy birthdayy to thee bestt girl ive everrr mett you probably don’t even realize how special you are, like genuinely… the way you exist, the way you walk into any moment and somehow make everything feel lighter, softer and just better without even trying… there’s something so natural about you, something so effortless, and that’s what makes it even more beautiful… you don’t force anything, you don’t try too hard, and still everything about you stands out… the way you talk, the way you react, the way your expressions change over the smallest things, it all feels so real and so rare at the same time… even the simplest conversations with you never feel ordinary, they turn into something that stays, something that matters… your smile has this quiet kind of magic, not loud, not dramatic, just enough to change the whole mood around it… and the way you carry yourself, the way you handle things, the way you care without making it obvious, it says so much about you… you have this calmness in you, but at the same time there’s this energy that makes everything feel alive… and somehow, without even realizing it, you become the best part of moments without even trying to be… you’re not just someone people meet and forget, you’re someone they remember, someone who leaves a mark without even knowing it… and that’s what makes you so different, so real, and so special in a way that’s really hard to put into words 💖
     </p>
   </div>
 
@@ -92,25 +96,32 @@ h1 { font-family:'Playfair Display', serif; font-size:46px; color:#ff2e63; }
       <div class="frame"><div class="photo"><img src="photo4.jpg"></div></div>
       <div class="frame"><div class="photo"><img src="photo5.jpg"></div></div>
       <div class="frame"><div class="photo"><img src="photo6.jpg"></div></div>
-
-      <!-- DUPLICATE -->
-      <div class="frame"><div class="photo"><img src="photo1.jpg"></div></div>
-      <div class="frame"><div class="photo"><img src="photo2.jpg"></div></div>
-      <div class="frame"><div class="photo"><img src="photo3.jpg"></div></div>
-      <div class="frame"><div class="photo"><img src="photo4.jpg"></div></div>
-      <div class="frame"><div class="photo"><img src="photo5.jpg"></div></div>
-      <div class="frame"><div class="photo"><img src="photo6.jpg"></div></div>
     </div>
   </div>
 
   <!-- TEXT BELOW -->
   <div class="text-block">
     <p contenteditable="true">
-   you probably don’t even realize how special you are, like genuinely… the way you exist, the way you walk into any moment and somehow make everything feel lighter, softer and just better without even trying… there’s something so natural about you, something so effortless, and that’s what makes it even more beautiful… you don’t force anything, you don’t try too hard, and still everything about you stands out… the way you talk, the way you react, the way your expressions change over the smallest things, it all feels so real and so rare at the same time… even the simplest conversations with you never feel ordinary, they turn into something that stays, something that matters… your smile has this quiet kind of magic, not loud, not dramatic, just enough to change the whole mood around it… and the way you carry yourself, the way you handle things, the way you care without making it obvious, it says so much about you… you have this calmness in you, but at the same time there’s this energy that makes everything feel alive… and somehow, without even realizing it, you become the best part of moments without even trying to be… you’re not just someone people meet and forget, you’re someone they remember, someone who leaves a mark without even knowing it… and that’s what makes you so different, so real, and so special in a way that’s really hard to put into words ❤️  </p>
-    <!-- FINAL LOVE MESSAGE -->
+    and the truth is, it’s not just one thing about you, it’s everything together that makes you who you are… the way you understand things without needing too many words, the way you notice small details that most people ignore, the way you make others feel comfortable just by being there… there’s a warmth in you, something that makes people feel safe, something that makes everything feel a little less complicated… you have this ability to turn normal days into something meaningful, just by being part of them… and even your little habits, your random moods, your small reactions to things, they all add up to something so uniquely you… there’s a softness in the way you care, and a strength in the way you handle things, and that combination is honestly rare… you don’t just create memories, you become a part of them in a way that stays… and even when moments pass, something about you still lingers… you’re the kind of person who deserves to be appreciated properly, to be understood deeply, and to be loved in a way that matches the kind of person you are… because someone like you isn’t ordinary, and never should be treated like it… you’re someone who deserves the best of everything, the happiest moments, the warmest feelings and all the love in the world, not just today but always 💖
+    </p>
+  </div>
+
+  <!-- FINAL LOVE MESSAGE -->
   <div style="text-align:center; margin:60px 0; font-family:'Playfair Display', serif; font-size:36px; color:#ff2e63; line-height:1.6;">
     i lovee youu urvii ❤️<br>
     happy birthdayy my love
+  </div>
+
+  <!-- SECRET BUTTON -->
+  <div style="text-align:center;">
+    <button id="secretBtn" onclick="showVideo()">Secret Message</button>
+  </div>
+
+  <!-- VIDEO (HIDDEN INITIALLY) -->
+  <div class="film-row" id="videoContainer" style="display:none; margin-top:20px;">
+    <video id="secretVideo" controls>
+      <source src="video.mp4" type="video/mp4">
+    </video>
   </div>
 </div>
 
@@ -164,6 +175,13 @@ function effects(){
     b.style.animationDuration=(Math.random()*6+6)+'s';
     document.body.appendChild(b);
   }
+}
+
+// SECRET VIDEO FUNCTION
+function showVideo(){
+  document.getElementById('song').pause();
+  document.getElementById('videoContainer').style.display='block';
+  document.getElementById('secretVideo').play();
 }
 </script>
 
